@@ -1,5 +1,6 @@
 import {
   createContext,
+  useEffect,
   useContext,
   type ReactNode,
 } from 'react'
@@ -69,6 +70,33 @@ export function RestaurantProvider({ children }: { children: ReactNode }) {
     mockSettings,
   )
   const [cartItems, setCartItems] = useLocalStorageState<CartItem[]>(storageKeys.cart, [])
+
+  useEffect(() => {
+    setProducts((currentProducts) => {
+      const syncedProducts = mockProducts.map((mockProduct) => {
+        const storedProduct = currentProducts.find((product) => product.id === mockProduct.id)
+        return storedProduct ? { ...mockProduct, available: storedProduct.available } : mockProduct
+      })
+
+      const hasChanged =
+        syncedProducts.length !== currentProducts.length ||
+        syncedProducts.some((product, index) => {
+          const currentProduct = currentProducts[index]
+          return (
+            !currentProduct ||
+            currentProduct.id !== product.id ||
+            currentProduct.name !== product.name ||
+            currentProduct.description !== product.description ||
+            currentProduct.price !== product.price ||
+            currentProduct.imageUrl !== product.imageUrl ||
+            currentProduct.available !== product.available ||
+            currentProduct.tags.join('|') !== product.tags.join('|')
+          )
+        })
+
+      return hasChanged ? syncedProducts : currentProducts
+    })
+  }, [setProducts])
 
   const cartDetails = cartItems
     .map((item) => {

@@ -57,7 +57,7 @@ export const mockProducts: Product[] = [
     description: 'Arroz com lentilha, legumes assados, purê de abóbora e salada colorida.',
     price: 25.9,
     imageUrl:
-      'https://images.unsplash.com/photo-1569058242567-93de6f36f8eb?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=80',
     available: true,
     tags: ['Vegetariana'],
   },
