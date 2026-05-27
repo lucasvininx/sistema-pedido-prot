@@ -19,7 +19,9 @@ import { useRestaurantStore } from '../hooks/useRestaurantStore'
 import type { FulfillmentType, PaymentMethod } from '../types'
 
 const inputClass =
-  'h-12 w-full rounded-lg border border-stone-300 bg-white px-3 text-sm text-coal outline-none transition placeholder:text-stone-400 focus:border-ember focus:ring-2 focus:ring-ember/20'
+  'h-11 w-full rounded-lg border border-stone-200 bg-white px-3 text-sm text-coal outline-none transition placeholder:text-stone-400 focus:border-ember focus:ring-2 focus:ring-ember/20'
+
+const panelClass = 'rounded-lg border border-stone-200 bg-white p-5 shadow-panel sm:p-6'
 
 type PaymentStage = 'idle' | 'redirecting' | 'approved'
 
@@ -102,8 +104,8 @@ export function CheckoutPage() {
 
   if (cartDetails.length === 0) {
     return (
-      <div className="min-h-screen bg-[#fffdf9] px-4 py-8">
-        <div className="mx-auto max-w-3xl rounded-lg border border-stone-200 bg-white p-8 text-center shadow-sm">
+      <div className="min-h-screen bg-[#fbfaf7] px-4 py-8">
+        <div className="mx-auto max-w-3xl rounded-lg border border-stone-200 bg-white p-8 text-center shadow-panel">
           <Store className="mx-auto h-12 w-12 text-ember" />
           <h1 className="mt-4 text-3xl font-extrabold text-coal">Carrinho vazio</h1>
           <p className="mt-2 text-stone-600">Escolha os pratos do cardápio para continuar.</p>
@@ -119,8 +121,8 @@ export function CheckoutPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#fffdf9]">
-      <header className="border-b border-stone-200 bg-white">
+    <div className="min-h-screen bg-[#fbfaf7]">
+      <header className="sticky top-0 z-30 border-b border-stone-200 bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
           <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-stone-600">
             <ArrowLeft className="h-4 w-4" />
@@ -130,15 +132,15 @@ export function CheckoutPage() {
         </div>
       </header>
 
-      <main className="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[1fr_380px] lg:px-8">
+      <main className="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[1fr_360px] lg:px-8">
         <form onSubmit={handleSubmit} className="space-y-5">
-          <section className="rounded-lg border border-stone-200 bg-white p-5 shadow-sm">
+          <section className={panelClass}>
             <div className="mb-5 flex items-center gap-3">
-              <span className="grid h-11 w-11 place-items-center rounded-lg bg-amber-50 text-ember">
+              <span className="grid h-10 w-10 place-items-center rounded-lg bg-orange-50 text-ember">
                 <User className="h-5 w-5" />
               </span>
               <div>
-                <p className="text-sm font-semibold uppercase text-ember">Checkout</p>
+                <p className="text-xs font-semibold uppercase tracking-wide text-ember">Checkout</p>
                 <h1 className="text-2xl font-extrabold text-coal">Dados do pedido</h1>
               </div>
             </div>
@@ -178,7 +180,7 @@ export function CheckoutPage() {
               <label className="grid gap-2 text-sm font-semibold text-coal">
                 Observações
                 <textarea
-                  className="min-h-28 w-full resize-y rounded-lg border border-stone-300 bg-white px-3 py-3 text-sm text-coal outline-none transition placeholder:text-stone-400 focus:border-ember focus:ring-2 focus:ring-ember/20"
+                  className="min-h-28 w-full resize-y rounded-lg border border-stone-200 bg-white px-3 py-3 text-sm text-coal outline-none transition placeholder:text-stone-400 focus:border-ember focus:ring-2 focus:ring-ember/20"
                   value={notes}
                   onChange={(event) => setNotes(event.target.value)}
                   placeholder="Ex.: tirar cebola, molho separado, ponto da carne..."
@@ -187,8 +189,8 @@ export function CheckoutPage() {
             </div>
           </section>
 
-          <section className="rounded-lg border border-stone-200 bg-white p-5 shadow-sm">
-            <h2 className="text-xl font-extrabold text-coal">Entrega ou retirada</h2>
+          <section className={panelClass}>
+            <h2 className="text-lg font-extrabold text-coal">Entrega ou retirada</h2>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {[
                 {
@@ -212,9 +214,9 @@ export function CheckoutPage() {
                     type="button"
                     onClick={() => setFulfillmentType(option.value)}
                     className={[
-                      'flex min-h-24 items-center gap-3 rounded-lg border p-4 text-left transition',
+                      'flex min-h-20 items-center gap-3 rounded-lg border p-4 text-left transition',
                       selected
-                        ? 'border-ember bg-amber-50 text-coal'
+                        ? 'border-ember bg-orange-50 text-coal ring-1 ring-orange-100'
                         : 'border-stone-200 bg-white text-stone-600 hover:border-ember',
                     ].join(' ')}
                   >
@@ -229,8 +231,8 @@ export function CheckoutPage() {
             </div>
           </section>
 
-          <section className="rounded-lg border border-stone-200 bg-white p-5 shadow-sm">
-            <h2 className="text-xl font-extrabold text-coal">Forma de pagamento</h2>
+          <section className={panelClass}>
+            <h2 className="text-lg font-extrabold text-coal">Forma de pagamento</h2>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {[
                 { value: 'cash' as const, icon: MessageSquareText },
@@ -244,9 +246,9 @@ export function CheckoutPage() {
                     type="button"
                     onClick={() => setPaymentMethod(option.value)}
                     className={[
-                      'flex min-h-24 items-center gap-3 rounded-lg border p-4 text-left transition',
+                      'flex min-h-20 items-center gap-3 rounded-lg border p-4 text-left transition',
                       selected
-                        ? 'border-ember bg-amber-50 text-coal'
+                        ? 'border-ember bg-orange-50 text-coal ring-1 ring-orange-100'
                         : 'border-stone-200 bg-white text-stone-600 hover:border-ember',
                     ].join(' ')}
                   >
@@ -271,7 +273,7 @@ export function CheckoutPage() {
             </div>
           )}
 
-          <div className="rounded-lg border border-stone-200 bg-white p-5 shadow-sm lg:hidden">
+          <div className="rounded-lg border border-stone-200 bg-white p-5 shadow-panel lg:hidden">
             <div className="mb-3 flex justify-between text-stone-600">
               <span>Subtotal</span>
               <span>{formatCurrency(cartSubtotal)}</span>
@@ -294,7 +296,7 @@ export function CheckoutPage() {
         <div className="hidden lg:block">
           <div className="sticky top-6 space-y-4">
             <CartSummary showCheckoutButton={false} />
-            <section className="rounded-lg border border-stone-200 bg-white p-5 shadow-sm">
+            <section className="rounded-lg border border-stone-200 bg-white p-5 shadow-panel">
               <h2 className="text-lg font-extrabold text-coal">Total do checkout</h2>
               <div className="mt-4 space-y-2 text-sm">
                 <div className="flex justify-between text-stone-600">

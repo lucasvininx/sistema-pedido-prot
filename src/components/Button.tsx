@@ -11,19 +11,19 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 }
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: 'bg-ember text-white hover:bg-tomato focus-visible:ring-ember',
-  secondary: 'bg-saffron text-coal hover:bg-[#eaa431] focus-visible:ring-saffron',
-  ghost: 'bg-transparent text-coal hover:bg-mist focus-visible:ring-ember',
-  danger: 'bg-tomato text-white hover:bg-[#761b16] focus-visible:ring-tomato',
+  primary: 'bg-coal text-white shadow-sm hover:bg-tomato focus-visible:ring-coal',
+  secondary: 'bg-ember text-white shadow-sm hover:bg-tomato focus-visible:ring-ember',
+  ghost: 'bg-transparent text-stone-700 hover:bg-stone-100 hover:text-coal focus-visible:ring-ember',
+  danger: 'bg-red-700 text-white shadow-sm hover:bg-red-800 focus-visible:ring-red-700',
   outline:
-    'border border-stone-300 bg-white text-coal hover:border-ember hover:text-ember focus-visible:ring-ember',
+    'border border-stone-200 bg-white text-coal shadow-sm hover:border-ember hover:text-ember focus-visible:ring-ember',
 }
 
 const sizeClasses: Record<ButtonSize, string> = {
   sm: 'min-h-9 px-3 text-sm',
-  md: 'min-h-11 px-4 text-sm',
-  lg: 'min-h-12 px-5 text-base',
-  icon: 'h-10 w-10 p-0',
+  md: 'min-h-10 px-4 text-sm',
+  lg: 'min-h-11 px-5 text-sm',
+  icon: 'h-9 w-9 p-0',
 }
 
 export const buttonClassName = ({
@@ -36,7 +36,7 @@ export const buttonClassName = ({
   className?: string
 }) =>
   clsx(
-    'inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition disabled:cursor-not-allowed disabled:opacity-55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
+    'inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
     variantClasses[variant],
     sizeClasses[size],
     className,

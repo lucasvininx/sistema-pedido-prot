@@ -21,12 +21,12 @@ export function AdminDashboardPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <p className="text-sm font-semibold uppercase text-ember">Visão geral</p>
-          <h1 className="mt-1 text-3xl font-extrabold text-coal">Dashboard</h1>
+          <p className="text-xs font-semibold uppercase tracking-wide text-ember">Visão geral</p>
+          <h1 className="mt-1 text-2xl font-extrabold text-coal sm:text-3xl">Dashboard</h1>
         </div>
         <Link
           to="/admin/pedidos"
-          className="rounded-lg bg-coal px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-tomato"
+          className="rounded-lg bg-coal px-4 py-2.5 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-tomato"
         >
           Ver pedidos
         </Link>
@@ -61,9 +61,9 @@ export function AdminDashboardPage() {
         />
       </div>
 
-      <section className="rounded-lg border border-stone-200 bg-white shadow-sm">
+      <section className="rounded-lg border border-stone-200 bg-white shadow-panel">
         <div className="flex items-center justify-between gap-4 border-b border-stone-200 px-5 py-4">
-          <h2 className="text-xl font-extrabold text-coal">Pedidos recentes</h2>
+          <h2 className="text-lg font-extrabold text-coal">Pedidos recentes</h2>
           <span className="text-sm font-semibold text-stone-500">{orders.length} no total</span>
         </div>
 

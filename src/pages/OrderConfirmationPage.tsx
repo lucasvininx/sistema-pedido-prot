@@ -19,8 +19,8 @@ export function OrderConfirmationPage() {
 
   if (!order) {
     return (
-      <div className="min-h-screen bg-[#fffdf9] px-4 py-8">
-        <div className="mx-auto max-w-3xl rounded-lg border border-stone-200 bg-white p-8 text-center shadow-sm">
+      <div className="min-h-screen bg-[#fbfaf7] px-4 py-8">
+        <div className="mx-auto max-w-3xl rounded-lg border border-stone-200 bg-white p-8 text-center shadow-panel">
           <ReceiptText className="mx-auto h-12 w-12 text-ember" />
           <h1 className="mt-4 text-3xl font-extrabold text-coal">Pedido não encontrado</h1>
           <p className="mt-2 text-stone-600">Volte ao cardápio para iniciar um novo pedido.</p>
@@ -36,13 +36,13 @@ export function OrderConfirmationPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#fffdf9]">
+    <div className="min-h-screen bg-[#fbfaf7]">
       <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
-        <section className="overflow-hidden rounded-lg border border-stone-200 bg-white shadow-soft">
+        <section className="overflow-hidden rounded-lg border border-stone-200 bg-white shadow-panel">
           <div className="bg-coal px-5 py-7 text-white sm:px-8">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="inline-flex items-center gap-2 rounded-full bg-white/12 px-3 py-1 text-sm font-semibold text-amber-100 ring-1 ring-white/15">
+                <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-amber-100 ring-1 ring-white/20">
                   <CheckCircle2 className="h-4 w-4" />
                   Pedido confirmado
                 </p>

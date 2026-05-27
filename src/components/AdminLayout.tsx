@@ -28,19 +28,19 @@ export function AdminLayout() {
   }
 
   return (
-    <div className="min-h-screen bg-stone-50">
+    <div className="min-h-screen bg-[#fbfaf7]">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-72 border-r border-stone-200 bg-white px-4 py-5 lg:block">
         <Link to="/admin/dashboard" className="flex items-center gap-3 rounded-lg px-2 py-2">
-          <span className="grid h-11 w-11 place-items-center rounded-lg bg-ember text-white">
-            <Store className="h-6 w-6" />
+          <span className="grid h-10 w-10 place-items-center rounded-lg bg-coal text-white">
+            <Store className="h-5 w-5" />
           </span>
           <div>
-            <p className="text-sm font-semibold text-stone-500">Painel</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-stone-500">Painel</p>
             <p className="font-extrabold leading-tight text-coal">{settings.name}</p>
           </div>
         </Link>
 
-        <nav className="mt-8 space-y-2">
+        <nav className="mt-8 space-y-1.5">
           {navItems.map((item) => {
             const Icon = item.icon
             return (
@@ -49,9 +49,9 @@ export function AdminLayout() {
                 to={item.to}
                 className={({ isActive }) =>
                   [
-                    'flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold transition',
+                    'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold transition',
                     isActive
-                      ? 'bg-amber-50 text-ember'
+                      ? 'bg-coal text-white shadow-sm'
                       : 'text-stone-600 hover:bg-stone-100 hover:text-coal',
                   ].join(' ')
                 }
@@ -107,7 +107,7 @@ export function AdminLayout() {
                   className={({ isActive }) =>
                     [
                       'flex items-center justify-center gap-2 rounded-lg px-2 py-2 text-xs font-semibold',
-                      isActive ? 'bg-amber-50 text-ember' : 'bg-stone-100 text-stone-600',
+                      isActive ? 'bg-coal text-white' : 'bg-stone-100 text-stone-600',
                     ].join(' ')
                   }
                 >

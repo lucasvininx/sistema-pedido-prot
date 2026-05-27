@@ -9,12 +9,12 @@ export function QuantityStepper({
   onChange: (value: number) => void
 }) {
   return (
-    <div className="grid h-10 grid-cols-[40px_44px_40px] items-center overflow-hidden rounded-lg border border-stone-200 bg-white">
+    <div className="grid h-9 grid-cols-[36px_40px_36px] items-center overflow-hidden rounded-lg border border-stone-200 bg-white">
       <Button
         type="button"
         variant="ghost"
         size="icon"
-        className="h-10 w-10 rounded-none"
+        className="h-9 w-9 rounded-none"
         aria-label="Diminuir quantidade"
         onClick={() => onChange(value - 1)}
       >
@@ -25,7 +25,7 @@ export function QuantityStepper({
         type="button"
         variant="ghost"
         size="icon"
-        className="h-10 w-10 rounded-none"
+        className="h-9 w-9 rounded-none"
         aria-label="Aumentar quantidade"
         onClick={() => onChange(value + 1)}
       >

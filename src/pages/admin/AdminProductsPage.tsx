@@ -10,18 +10,18 @@ export function AdminProductsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-sm font-semibold uppercase text-ember">Cardápio fixo</p>
-        <h1 className="mt-1 text-3xl font-extrabold text-coal">Gestão de pratos</h1>
+        <p className="text-xs font-semibold uppercase tracking-wide text-ember">Cardápio fixo</p>
+        <h1 className="mt-1 text-2xl font-extrabold text-coal sm:text-3xl">Gestão de pratos</h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-stone-600">
           Controle quais marmitas aparecem online no cardápio público.
         </p>
       </div>
 
-      <section className="grid gap-4">
+      <section className="grid gap-3">
         {products.map((product) => (
           <article
             key={product.id}
-            className="grid gap-4 rounded-lg border border-stone-200 bg-white p-4 shadow-sm lg:grid-cols-[112px_1fr_210px]"
+            className="grid gap-4 rounded-lg border border-stone-200 bg-white p-4 shadow-panel lg:grid-cols-[104px_1fr_190px]"
           >
             <img
               src={product.imageUrl}
@@ -30,14 +30,14 @@ export function AdminProductsPage() {
             />
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-xl font-extrabold text-coal">{product.name}</h2>
+                <h2 className="text-lg font-extrabold text-coal">{product.name}</h2>
                 <Badge tone={product.available ? 'green' : 'red'}>
                   {product.available ? 'Online' : 'Offline'}
                 </Badge>
               </div>
               <p className="mt-2 text-sm leading-6 text-stone-600">{product.description}</p>
               <div className="mt-3 flex flex-wrap items-center gap-2">
-                <span className="font-extrabold text-tomato">{formatCurrency(product.price)}</span>
+                <span className="font-extrabold text-coal">{formatCurrency(product.price)}</span>
                 {product.tags.map((tag) => (
                   <Badge key={tag} tone="gray">
                     {tag}

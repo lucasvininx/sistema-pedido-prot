@@ -22,13 +22,13 @@ export function CartSummary({
   const simulatedTotal = cartSubtotal > 0 ? cartSubtotal + settings.deliveryFee : 0
 
   return (
-    <aside className="rounded-lg border border-stone-200 bg-white p-4 shadow-sm">
+    <aside className="rounded-lg border border-stone-200 bg-white p-5 shadow-panel">
       <div className="mb-4 flex items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase text-stone-500">Seu pedido</p>
-          <h2 className="text-xl font-extrabold text-coal">Carrinho</h2>
+          <p className="text-xs font-semibold uppercase tracking-wide text-stone-500">Seu pedido</p>
+          <h2 className="text-lg font-extrabold text-coal">Carrinho</h2>
         </div>
-        <span className="grid h-10 w-10 place-items-center rounded-lg bg-amber-50 text-ember">
+        <span className="grid h-10 w-10 place-items-center rounded-lg bg-orange-50 text-ember">
           <ShoppingBag className="h-5 w-5" />
         </span>
       </div>
@@ -42,7 +42,10 @@ export function CartSummary({
         <div className="space-y-4">
           <div className="space-y-3">
             {cartDetails.map((item) => (
-              <div key={item.productId} className="grid gap-3 rounded-lg bg-stone-50 p-3">
+              <div
+                key={item.productId}
+                className="grid gap-3 rounded-lg border border-stone-200 bg-white p-3"
+              >
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="font-semibold leading-snug text-coal">{item.product.name}</p>
@@ -81,7 +84,7 @@ export function CartSummary({
               <span>Taxa de entrega</span>
               <span>{formatCurrency(settings.deliveryFee)}</span>
             </div>
-            <div className="flex justify-between text-lg font-extrabold text-coal">
+            <div className="flex justify-between pt-1 text-lg font-extrabold text-coal">
               <span>Total estimado</span>
               <span>{formatCurrency(simulatedTotal)}</span>
             </div>

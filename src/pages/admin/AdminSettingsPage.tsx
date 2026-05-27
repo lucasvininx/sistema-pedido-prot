@@ -4,7 +4,7 @@ import { Button } from '../../components/Button'
 import { useRestaurantStore } from '../../hooks/useRestaurantStore'
 
 const inputClass =
-  'h-12 w-full rounded-lg border border-stone-300 bg-white px-3 text-sm text-coal outline-none transition placeholder:text-stone-400 focus:border-ember focus:ring-2 focus:ring-ember/20'
+  'h-11 w-full rounded-lg border border-stone-200 bg-white px-3 text-sm text-coal outline-none transition placeholder:text-stone-400 focus:border-ember focus:ring-2 focus:ring-ember/20'
 
 export function AdminSettingsPage() {
   const { settings, updateSettings } = useRestaurantStore()
@@ -21,16 +21,16 @@ export function AdminSettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-sm font-semibold uppercase text-ember">Restaurante</p>
-        <h1 className="mt-1 text-3xl font-extrabold text-coal">Configurações</h1>
+        <p className="text-xs font-semibold uppercase tracking-wide text-ember">Restaurante</p>
+        <h1 className="mt-1 text-2xl font-extrabold text-coal sm:text-3xl">Configurações</h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-stone-600">
           Ajustes exibidos no cardápio e usados no cálculo do checkout.
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="rounded-lg border border-stone-200 bg-white p-5 shadow-sm">
+      <form onSubmit={handleSubmit} className="rounded-lg border border-stone-200 bg-white p-5 shadow-panel">
         <div className="mb-5 flex items-center gap-3">
-          <span className="grid h-11 w-11 place-items-center rounded-lg bg-amber-50 text-ember">
+          <span className="grid h-10 w-10 place-items-center rounded-lg bg-orange-50 text-ember">
             <Settings className="h-5 w-5" />
           </span>
           <div>

@@ -5,7 +5,7 @@ import { Button } from '../../components/Button'
 import { ADMIN_EMAIL, ADMIN_PASSWORD, ADMIN_SESSION_KEY } from '../../lib/auth'
 
 const inputClass =
-  'h-12 w-full rounded-lg border border-stone-300 bg-white px-3 text-sm text-coal outline-none transition placeholder:text-stone-400 focus:border-ember focus:ring-2 focus:ring-ember/20'
+  'h-11 w-full rounded-lg border border-stone-200 bg-white px-3 text-sm text-coal outline-none transition placeholder:text-stone-400 focus:border-ember focus:ring-2 focus:ring-ember/20'
 
 export function AdminLoginPage() {
   const navigate = useNavigate()
@@ -25,10 +25,10 @@ export function AdminLoginPage() {
   }
 
   return (
-    <div className="grid min-h-screen place-items-center bg-[#fffdf9] px-4 py-8">
-      <main className="w-full max-w-md rounded-lg border border-stone-200 bg-white p-6 shadow-soft">
+    <div className="grid min-h-screen place-items-center bg-[#fbfaf7] px-4 py-8">
+      <main className="w-full max-w-md rounded-lg border border-stone-200 bg-white p-6 shadow-panel">
         <div className="mb-6 text-center">
-          <span className="mx-auto grid h-14 w-14 place-items-center rounded-lg bg-ember text-white">
+          <span className="mx-auto grid h-12 w-12 place-items-center rounded-lg bg-coal text-white">
             <Store className="h-7 w-7" />
           </span>
           <h1 className="mt-4 text-2xl font-extrabold text-coal">Acesso administrativo</h1>

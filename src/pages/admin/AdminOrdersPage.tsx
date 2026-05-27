@@ -26,8 +26,8 @@ export function AdminOrdersPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <p className="text-sm font-semibold uppercase text-ember">Operação</p>
-          <h1 className="mt-1 text-3xl font-extrabold text-coal">Gestão de pedidos</h1>
+          <p className="text-xs font-semibold uppercase tracking-wide text-ember">Operação</p>
+          <h1 className="mt-1 text-2xl font-extrabold text-coal sm:text-3xl">Gestão de pedidos</h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-stone-600">
             Acompanhe pedidos recebidos, pagamentos e andamento da cozinha.
           </p>
@@ -38,7 +38,7 @@ export function AdminOrdersPage() {
         </div>
       </div>
 
-      <section className="rounded-lg border border-stone-200 bg-white shadow-sm">
+      <section className="rounded-lg border border-stone-200 bg-white shadow-panel">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[1080px] text-left text-sm">
             <thead className="bg-stone-50 text-xs uppercase text-stone-500">
@@ -94,7 +94,7 @@ export function AdminOrdersPage() {
                       onChange={(event) =>
                         handleStatusChange(order.id, event.target.value as OrderStatus)
                       }
-                      className="h-10 rounded-lg border border-stone-300 bg-white px-3 text-sm font-semibold text-coal outline-none focus:border-ember focus:ring-2 focus:ring-ember/20"
+                      className="h-10 rounded-lg border border-stone-200 bg-white px-3 text-sm font-semibold text-coal outline-none focus:border-ember focus:ring-2 focus:ring-ember/20"
                     >
                       {orderStatusOptions.map((status) => (
                         <option key={status} value={status}>
