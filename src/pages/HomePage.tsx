@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Clock, MapPin, ShieldCheck, ShoppingBag, Store, Timer } from 'lucide-react'
+import { Clock, MapPin, Settings, ShieldCheck, ShoppingBag, Store, Timer } from 'lucide-react'
 import { CartSummary } from '../components/CartSummary'
 import { ProductCard } from '../components/ProductCard'
 import { buttonClassName } from '../components/Button'
@@ -15,32 +15,52 @@ export function HomePage() {
   return (
     <div className="min-h-screen bg-[#fbfaf7]">
       <header className="sticky top-0 z-30 border-b border-stone-200 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-          <Link to="/" className="flex min-w-0 items-center gap-3">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-coal text-white">
-              <Store className="h-5 w-5" />
-            </span>
-            <div className="min-w-0">
-              <p className="truncate text-base font-extrabold text-coal sm:text-lg">
-                {settings.name}
-              </p>
-              <p className="hidden text-sm text-stone-500 sm:block">{settings.openingHours}</p>
-            </div>
-          </Link>
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between gap-3">
+            <Link to="/" className="flex min-w-0 items-center gap-3">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-coal text-white">
+                <Store className="h-5 w-5" />
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-base font-extrabold text-coal sm:text-lg">
+                  {settings.name}
+                </p>
+                <p className="hidden text-sm text-stone-500 sm:block">{settings.openingHours}</p>
+              </div>
+            </Link>
 
-          <div className="flex items-center gap-2">
+            <Link
+              to="/checkout"
+              className={buttonClassName({
+                variant: 'secondary',
+                size: 'md',
+                className: 'relative shrink-0 sm:hidden',
+              })}
+            >
+              <ShoppingBag className="h-4 w-4" />
+              Pedido
+              {cartCount > 0 && (
+                <span className="absolute -right-2 -top-2 grid h-6 min-w-6 place-items-center rounded-full bg-saffron px-1 text-xs font-extrabold text-coal">
+                  {cartCount}
+                </span>
+              )}
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-[1fr_auto] gap-2 sm:flex sm:items-center">
             <Link
               to="/admin/login"
-              className="hidden rounded-lg px-3 py-2 text-sm font-semibold text-stone-600 transition hover:bg-stone-100 hover:text-coal sm:inline-flex"
+              className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-stone-200 bg-white px-3 text-sm font-semibold text-coal shadow-sm transition hover:border-ember hover:text-ember"
             >
-              Admin
+              <Settings className="h-4 w-4" />
+              Área admin
             </Link>
             <Link
               to="/checkout"
               className={buttonClassName({
                 variant: 'secondary',
                 size: 'md',
-                className: 'relative',
+                className: 'relative hidden shrink-0 sm:inline-flex',
               })}
             >
               <ShoppingBag className="h-4 w-4" />
